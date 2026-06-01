@@ -1,0 +1,42 @@
+{% extends 'client/base_client.html' %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Mes réservations</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        table { border-collapse: collapse; width: 100%; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        a { display: inline-block; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <h1>Mes réservations</h1>
+    {% if reservations %}
+        <table>
+            <tr>
+                <th>Chambre</th>
+                <th>Date début</th>
+                <th>Date fin</th>
+                <th>Prix total</th>
+            </tr>
+            {% for reservation in reservations %}
+            <tr>
+                <td>{{ reservation.chambre.numero }} ({{ reservation.chambre.type }})</td>
+                <td>{{ reservation.date_debut }}</td>
+                <td>{{ reservation.date_fin }}</td>
+                <td>{{ reservation.prix_total }} €</td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>Vous n'avez aucune réservation.</p>
+    {% endif %}
+    <!-- <a href="{% url 'dashboard' %}">Retour au tableau de bord</a> -->
+</body>
+
+</html> 
+{% endblock %}

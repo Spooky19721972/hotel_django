@@ -1,0 +1,27 @@
+{% extends 'personnel/personnel_dashboard.html' %}
+
+{% block content %}
+<div class="paiement-form" style="max-width: 800px; margin: 30px auto; padding: 30px; background: white; border-radius: 10px; box-shadow: 0 5px 20px rgba(0,0,0,0.1);">
+    <h2 style="color: #8B5A2B; margin-bottom: 25px; padding-bottom: 10px; border-bottom: 2px solid #F5DEB3;">
+        Paiement
+    </h2>
+
+    <p style="font-size: 16px; margin-bottom: 10px;"><strong>Client :</strong> {{ client.name }}</p>
+    <p style="font-size: 16px; margin-bottom: 10px;"><strong>Chambre :</strong> {{ chambre.numero }}</p>
+    <p style="font-size: 16px; margin-bottom: 25px;"><strong>Prix à payer :</strong> {{ prix }} DH</p>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" style="background-color: #8B5A2B; color: white; border: none; padding: 12px 25px; font-size: 16px; font-weight: 600; border-radius: 5px; cursor: pointer; transition: all 0.3s;">
+            Payer et réserver
+        </button>
+    </form>
+</div>
+
+<style>
+    .paiement-form button:hover {
+        background-color: #6d4722 !important;
+        transform: translateY(-2px);
+    }
+</style>
+{% endblock %}
